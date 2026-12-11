@@ -6,11 +6,11 @@ import (
 
 type LoginDetails struct {
 	Authtoken string
-	Username string
+	Username  string
 }
 
 type CoinDetails struct {
-	Coins int64
+	Coins    int64
 	Username string
 }
 
@@ -24,8 +24,6 @@ func NewDatabase() (*DatabaseInterface, error) {
 	var database DatabaseInterface = &mockDB{}
 
 	var err error = database.SetupDatabase()
-
-	var err error = database.SetupDatabase()
 	if err != nil {
 		log.Error(err)
 		return nil, err
@@ -33,4 +31,3 @@ func NewDatabase() (*DatabaseInterface, error) {
 
 	return &database, nil
 }
-

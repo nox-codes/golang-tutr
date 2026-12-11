@@ -1,10 +1,11 @@
 package main
+
 import (
 	"fmt"
 	"net/http"
 
 	"github.com/go-chi/chi"
-	"github.com/avukadin/goapi/internal/handlers"
+	"github.com/nox-codes/golang-tutr/simple-golang-api/internal/handlers"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -13,7 +14,6 @@ func main() {
 	var r *chi.Mux = chi.NewRouter()
 	handlers.Handler(r)
 
-
 	fmt.Println("Starting GO API service...")
 
 	err := http.ListenAndServe("localhost:8000", r)
@@ -21,5 +21,4 @@ func main() {
 		log.Error(err)
 	}
 
-	
 }

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/avukadin/goapi/api"
-	"github.com/avukadin/goapi/internal/tools"
+	"github.com/nox-codes/golang-tutr/simple-golang-api/api"
+	"github.com/nox-codes/golang-tutr/simple-golang-api/internal/tools"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -17,7 +17,7 @@ func Authorization(next http.Handler) http.Handler {
 		var token = r.Header.Get("Authorization")
 		var err error
 
-		if username == "" || token = "" {
+		if username == "" || token == "" {
 			log.Error(UnAuthorizedError)
 			api.RequestErrorHandler(w, UnAuthorizedError)
 			return
@@ -33,12 +33,12 @@ func Authorization(next http.Handler) http.Handler {
 		var loginDetails *tools.LoginDetails
 		loginDetails = (*database).GetUserLoginDetails(username)
 
-		if (loginDetails == nil || (token != (*loginDetails).AuthToken)) {
+		if loginDetails == nil || (token != (*loginDetails).Authtoken) {
 			log.Error(UnAuthorizedError)
 			api.RequestErrorHandler(w, UnAuthorizedError)
 			return
 		}
 
 		next.ServeHTTP(w, r)
- 	})
+	})
 }
